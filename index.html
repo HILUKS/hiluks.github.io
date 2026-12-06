@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="v-split">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaceOnLive Notes: Remote Identity Verification Explained</title>
+<meta name="description" content="My own notes on FaceOnLive: how selfie and ID checks, liveness, face match and AML screening work, and where manual review still matters.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="HILUKS">
+<link rel="canonical" href="https://hiluks.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="FaceOnLive Notes: Remote Identity Verification Explained">
+<meta property="og:description" content="My own notes on FaceOnLive: how selfie and ID checks, liveness, face match and AML screening work, and where manual review still matters.">
+<meta property="og:url" content="https://hiluks.github.io/">
+<meta property="og:image" content="/assets/og-index.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://hiluks.github.io/#site", "name": "FaceOnLive notes", "url": "https://hiluks.github.io/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who would use this kind of check?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly fintech, crypto, marketplaces, gaming, telecom and HR onboarding teams that need KYC without meeting people in person. Anyone who must confirm a real person owns a real document fits the pattern."}}, {"@type": "Question", "name": "Can it replace human review completely?", "acceptedAnswer": {"@type": "Answer", "text": "No, I would not run it that way. Poor photos, old documents and lookalikes still need a person to decide."}}]}, {"@type": "SoftwareApplication", "name": "FaceOnLive", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "url": "https://faceonlive.com", "description": "My own notes on FaceOnLive: how selfie and ID checks, liveness, face match and AML screening work, and where manual review still matters.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/" aria-current="page">Start</a><a href="/how-it-works/">How it works</a><a href="/checklist/">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>What I learned checking selfies against ID documents for onboarding</h1>
+<p class="lead">Anyone who signs up customers online has to decide whether the person on screen matches the document they hold up. Doing that by hand does not scale, and doing it carelessly lets fakes through. These are my notes on how FaceOnLive handles it.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=HILUKS">Read the setup notes</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<div class="aside"><strong>Quick check</strong><ul class="trust"><li>Passport, national ID, driver licence, residence permit</li><li>Liveness check rejects photo-of-photo and screen replay</li><li>Manual review stays in the loop</li></ul></div>
+</div></div>
+
+<main id="main"><section class="block"><div class="wrap"><h2 id="s0">What the flow actually does</h2><p>The user takes a selfie and photographs an ID document. The system reads the document, checks it, and compares the selfie with the portrait printed on it.</p><p>It is a one-to-one match, not a search through a crowd. I mention that because the phrase face search suggests something broader than this.</p><ul><li>Selfie capture</li><li>Document capture and read</li><li>Face match against the document portrait</li></ul></div></section><section class="block"><div class="wrap"><h2 id="s1">Documents it covers</h2><p>The supported types are passports, national ID cards, driver licences and residence permits. That covers most of what a fintech or marketplace sees from ordinary applicants.</p><p>I would still test the specific countries you care about before relying on it.</p></div></section><section class="block"><div class="wrap"><h2 id="s2">Liveness and spoofing</h2><p>Liveness is there so a printed photo or a video played on another screen does not pass as a real person. Without it, face match alone proves very little.</p><p>I treat this as the part to test hardest. Try the obvious tricks yourself before trusting any vendor's description.</p></div></section><section class="block"><div class="wrap"><h2 id="s3">Where it struggles</h2><p>The weak spots are predictable. Very old documents, glare, cropped photos and poor lighting all cause trouble, and identical twins can confuse a face match.</p><p>That is why I keep a manual review queue. Automated checks are a first pass, and borderline cases need a person to look.</p><ul><li>Very old or worn documents</li><li>Glare or cropped document photos</li><li>Dim lighting</li><li>Identical twins</li></ul></div></section><section class="block"><div class="wrap"><h2 id="s4">How I compare it with the others</h2><p>The usual alternatives are Onfido, Jumio, Sumsub, Veriff, Persona, Au10tix and ID.me. I do not rank them. I compare on a few concrete points instead.</p><p>Those points are the document types and countries covered, how liveness is done, whether AML, PEP and sanctions screening sits in the same onboarding flow, and whether an API or SDK exists for both web and mobile. ID.me is a different case, since it is better known as a consumer identity login service than a general KYC API.</p><ul><li>Document and country coverage</li><li>Liveness approach</li><li>AML and sanctions screening in the same flow</li><li>API and SDK for web and mobile</li></ul></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Who would use this kind of check?</summary><p>Mostly fintech, crypto, marketplaces, gaming, telecom and HR onboarding teams that need KYC without meeting people in person. Anyone who must confirm a real person owns a real document fits the pattern.</p></details><details><summary>Can it replace human review completely?</summary><p>No, I would not run it that way. Poor photos, old documents and lookalikes still need a person to decide.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/how-it-works/">How it works<span>the full workflow</span></a><a href="/checklist/">Checklist<span>the checks</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by HILUKS. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

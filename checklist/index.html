@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="v-split">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID Verification Checklist: What to Check Before You Go Live</title>
+<meta name="description" content="My working checklist for rolling out remote ID verification with FaceOnLive: documents, selfie liveness, face match, AML screening and manual review.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="HILUKS">
+<link rel="canonical" href="https://hiluks.github.io/checklist/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="ID Verification Checklist: What to Check Before You Go Live">
+<meta property="og:description" content="My working checklist for rolling out remote ID verification with FaceOnLive: documents, selfie liveness, face match, AML screening and manual review.">
+<meta property="og:url" content="https://hiluks.github.io/checklist/">
+<meta property="og:image" content="/assets/og-checklist.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://hiluks.github.io/#site", "name": "FaceOnLive notes", "url": "https://hiluks.github.io/checklist/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}, {"@type": "ListItem", "position": 2, "name": "Checklist", "item": "/checklist/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does a passing liveness check mean the person is who they say they are?", "acceptedAnswer": {"@type": "Answer", "text": "No. Liveness shows a real person is in front of the camera. The face match and the document checks are what tie that person to the ID, and a reviewer should still look at doubtful cases."}}, {"@type": "Question", "name": "What should I test first?", "acceptedAnswer": {"@type": "Answer", "text": "Start with poor-quality captures: glare, cropping and low light. These are the most common causes of failed or unclear results, and they show quickly whether your retry messages make sense."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/">Start</a><a href="/how-it-works/">How it works</a><a href="/checklist/" aria-current="page">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>A Plain Checklist for Setting Up Remote Identity Verification Properly</h1>
+<p class="lead">These are my notes on what to check before putting FaceOnLive into a KYC onboarding flow. I go through them in order, and most of the problems I have seen come from the capture step, not the matching.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=HILUKS">Run a test verification</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<div class="aside"><strong>Quick check</strong><ul class="trust"><li>Handles passports, national IDs, driver licences and residence permits</li><li>Liveness checks reject a photo of a photo and screen replays</li><li>AML, PEP and sanctions screening sits in the same onboarding flow</li></ul></div>
+</div></div>
+
+<main id="main"><section class="block"><div class="wrap"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#s0">Capture problems come first</a></li><li><a href="#s1">Where manual review still belongs</a></li><li><a href="#s2">Comparing providers without guessing</a></li></ol></nav><h2 id="s0">Capture problems come first</h2><p>Most failed checks I see start with a bad image. Glare on the document, a cropped edge or a dark room will cause trouble before any matching happens.</p><p>So I test capture on real phones in ordinary rooms, and I read the retry prompts the way a first-time user would.</p></div></section><section class="block"><div class="wrap"><h2 id="s1">Where manual review still belongs</h2><p>Very old documents and identical twins are the known weak spots, and FaceOnLive is not unusual in that. A face match can look confident on two people who look alike.</p><p>I send low-confidence results and twin-like cases to a person, and I write down the rules so the team applies them the same way.</p></div></section><section class="block"><div class="wrap"><h2 id="s2">Comparing providers without guessing</h2><p>Onfido, Jumio, Sumsub, Veriff, Persona, Au10tix and ID.me all cover document and selfie checks in some form. The differences I would check are supported countries, how screening is bundled, the integration options and the pricing terms.</p><p>I run the same set of test documents through each one and compare what comes back. I do not rely on marketing pages for this.</p></div></section><section class="block"><div class="wrap"><h2>Before you trust a result</h2><ul class="check"><li>List which document types and issuing countries your users actually hold</li><li>Confirm passport, national ID, driver licence and residence permit all work in a test</li><li>Run a selfie with a printed photo and confirm it is rejected</li><li>Replay a face from another phone screen and confirm it is rejected</li><li>Compare the selfie against the document portrait with a known good pair</li><li>Test a document with glare and see what message the user gets</li><li>Test a cropped or partly cut-off document photo</li><li>Try a dim room and a backlit window</li><li>Try an old or worn document and note how it is handled</li><li>Set up AML, PEP and sanctions screening and check a known test name</li><li>Decide who reviews borderline cases and how fast they respond</li><li>Test the SDK or API on one web browser and one phone before launch</li></ul></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Does a passing liveness check mean the person is who they say they are?</summary><p>No. Liveness shows a real person is in front of the camera. The face match and the document checks are what tie that person to the ID, and a reviewer should still look at doubtful cases.</p></details><details><summary>What should I test first?</summary><p>Start with poor-quality captures: glare, cropping and low light. These are the most common causes of failed or unclear results, and they show quickly whether your retry messages make sense.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/">Start<span>the process</span></a><a href="/how-it-works/">How it works<span>the full workflow</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by HILUKS. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
